@@ -1,0 +1,18 @@
+{
+  "rebuild_status": "preprocessor_rebuilt_feature_count_verified",
+  "scikit_learn_version_used_for_rebuild": "1.6.1",
+  "dataset_rows": 17880,
+  "model_training_rows": 11443,
+  "validation_rows": 2861,
+  "untouched_test_rows": 3576,
+  "training_matrix_shape": [
+    11443,
+    25518
+  ],
+  "validation_matrix_shape": [
+    2861,
+    25518
+  ],
+  "model_expected_features": 25518,
+  "warning": "Feature count and ordering are reconstructed from the original source pipeline. Re-evaluate predictions and final model under the pinned scikit-learn version before production use."
+}

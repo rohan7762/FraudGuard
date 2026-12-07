@@ -1,0 +1,29 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+instance/
+
+# FraudGuard local data and databases
+data/*.csv
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Local backups
+backup_before_final_evaluation_*/
+backup*/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp

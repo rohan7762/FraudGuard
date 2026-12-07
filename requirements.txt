@@ -1,0 +1,15 @@
+# Versions recorded in the Google Colab environment used for the saved model.
+scikit-learn==1.6.1
+pandas==2.2.3
+numpy==2.4.6
+scipy==1.16.3
+joblib>=1.4,<2
+pytest>=8,<10
+Flask>=3.1,<4
+
+Flask-SQLAlchemy>=3.1,<4
+Flask-Login>=0.6.3,<1
+Flask-WTF>=1.2,<2
+
+Pillow>=10.4,<13
+pytesseract>=0.3.13,<1

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="FraudGuard helps job seekers assess suspicious job postings with an experimental machine-learning screening tool.">
+  <title>FraudGuard — Make your next move safer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="FraudGuard home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.8 27 7v8.2c0 7.1-4.5 11.6-11 14-6.5-2.4-11-6.9-11-14V7l11-4.2Z"/><path d="m10.5 16 3.6 3.5 7.5-8"/></svg></span><span>Fraud<span class="brand-light">Guard</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href="#analyzer">Job analyzer</a><a href="#about">About</a></nav>
+    <div class="top-actions"><span class="api-status"><i id="status-dot"></i><span id="status-text">Connecting…</span></span>
+      {% if current_user.is_authenticated %}
+        <a class="nav-cta" href="{{ url_for('dashboard') }}">My dashboard</a>
+        <form class="nav-logout" method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-text-button" type="submit">Sign out</button></form>
+      {% else %}
+        <a class="nav-text-link" href="{{ url_for('login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('register') }}">Get started <span>↗</span></a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A smarter first check for job seekers</div>
+        <h1>Opportunities should open doors.<br><span>Not put you at risk.</span></h1>
+        <p class="hero-lede">Screen a job posting for warning signals before you share your information, spend money, or take the next step.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#analyzer">Analyze a job posting <span>→</span></a><a class="text-link" href="#how-it-works">See how it works <span>↓</span></a></div>
+        <div class="hero-footnote"><span class="shield-mini">✓</span> A screening aid, not a guarantee or employer verification service.</div>
+      </div>
+      <div class="hero-visual" aria-label="FraudGuard screening illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="visual-glow"></div>
+        <div class="scan-card">
+          <div class="scan-top"><div class="scan-icon">FG</div><div><strong>Posting screening</strong><small>FraudGuard analysis engine</small></div><span class="scan-live"><i></i> READY</span></div>
+          <div class="scan-lines"><span></span><span></span><span></span></div>
+          <div class="scan-divider"></div>
+          <div class="scan-bottom"><div><small>SCREENING SIGNALS</small><strong>Multiple factors reviewed</strong></div><div class="scan-ring"><span>AI</span></div></div>
+        </div>
+        <div class="float-tag tag-one"><span class="tag-icon tag-green">✓</span><span><b>Look closer</b><small>Before you apply</small></span></div>
+        <div class="float-tag tag-two"><span class="tag-icon tag-blue">⌕</span><span><b>Pattern screening</b><small>Text & posting details</small></span></div>
+        <div class="visual-caption">THINK CLEARLY. APPLY CONFIDENTLY.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Product principles"><div><span class="strip-icon">◈</span><span><b>Evidence-informed screening</b><small>Uses details in the job post</small></span></div><div><span class="strip-icon">⌁</span><span><b>Fast initial assessment</b><small>Get a result in seconds</small></span></div><div><span class="strip-icon">◎</span><span><b>You stay in control</b><small>Always verify independently</small></span></div></section>
+
+    <section class="analyzer-section" id="analyzer">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> JOB POSTING ANALYZER</div><h2>Take a closer look.</h2><p>Paste the details of a job opportunity. FraudGuard will return an automated screening estimate.</p></div><div class="step-label"><span>01</span> / SUBMIT DETAILS</div></div>
+      <div class="analyzer-layout">
+        <form id="analysis-form" class="form-card" novalidate>
+          <div class="form-heading"><div><span class="form-number">01</span><h3>Job information</h3></div><span class="required-note">* Required fields</span></div>
+          <section class="ocr-upload-panel" aria-labelledby="ocr-heading">
+            <div class="ocr-panel-heading">
+              <div><span class="form-number">OCR</span><h3 id="ocr-heading">Have a vacancy poster?</h3></div>
+              <span class="ocr-language-note">English · नेपाली · Mixed</span>
+            </div>
+            <p class="ocr-help">Upload a JPG or PNG. FraudGuard will extract the text so you can review and correct it before screening.</p>
+            <div class="ocr-controls">
+              <label class="field ocr-file-field"><span>Vacancy image</span><input id="vacancy-image" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png"><small>Maximum 5 MB · JPG or PNG</small></label>
+              <label class="field ocr-language-field"><span>Poster language</span><select id="ocr-language"><option value="eng+nep" selected>English + Nepali</option><option value="eng">English</option><option value="nep">Nepali</option></select></label>
+            </div>
+            <div class="ocr-actions"><button class="button button-secondary" id="ocr-button" type="button">Extract text from image</button><span id="ocr-status" role="status" aria-live="polite"></span></div>
+            <div id="ocr-review" class="ocr-review" hidden>
+              <label class="field"><span>Review and edit extracted text</span><textarea id="ocr-text" rows="7" maxlength="20000" spellcheck="false"></textarea><small>OCR can make mistakes, especially with blurry, decorative, or mixed-language text. Check the content against the original poster.</small></label>
+              <button class="button button-secondary" id="use-ocr-text" type="button">Use this text in job description ↓</button>
+            </div>
+          </section>
+          <div class="field-grid">
+            <label class="field field-full"><span>Job title <b>*</b></span><input name="title" required maxlength="500" placeholder="e.g. Junior Software Developer"><small>Enter the advertised position.</small></label>
+            <label class="field"><span>Company name / profile</span><input name="company_profile" maxlength="10000" placeholder="Company description or name"></label>
+            <label class="field"><span>Location</span><input name="location" maxlength="2000" placeholder="e.g. Kathmandu, Nepal"></label>
+            <label class="field field-full"><span>Job description <b>*</b></span><textarea name="description" required maxlength="20000" rows="6" placeholder="Paste the full job description, responsibilities, application instructions and any other details…"></textarea><small>Include as much of the original posting as possible.</small></label>
+            <label class="field field-full"><span>Requirements</span><textarea name="requirements" maxlength="10000" rows="3" placeholder="Skills, qualifications and experience required…"></textarea></label>
+            <label class="field field-full"><span>Benefits</span><textarea name="benefits" maxlength="10000" rows="2" placeholder="Salary, benefits, perks or other offers…"></textarea></label>
+          </div>
+          <details class="advanced-fields"><summary><span class="advanced-plus">＋</span> Add more posting details <small>Optional · helps provide context</small></summary>
+            <div class="field-grid advanced-grid">
+              <label class="field"><span>Department</span><input name="department" placeholder="e.g. Engineering"></label>
+              <label class="field"><span>Salary range</span><input name="salary_range" placeholder="e.g. 40000-60000"></label>
+              <label class="field"><span>Employment type</span><select name="employment_type"><option value="">Select type</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Temporary</option><option>Internship</option><option>Other</option></select></label>
+              <label class="field"><span>Experience level</span><select name="required_experience"><option value="">Select level</option><option>Entry level</option><option>Associate</option><option>Mid-Senior level</option><option>Director</option><option>Executive</option><option>Not Applicable</option></select></label>
+              <label class="field"><span>Education</span><input name="required_education" placeholder="e.g. Bachelor's Degree"></label>
+              <label class="field"><span>Industry</span><input name="industry" placeholder="e.g. Information Technology"></label>
+              <label class="field"><span>Function</span><input name="function" placeholder="e.g. Engineering"></label>
+            </div>
+            <div class="toggle-grid"><label class="toggle-field"><span><b>Remote / telecommuting</b><small>Posting indicates remote work</small></span><input type="checkbox" name="telecommuting" value="1"><i></i></label><label class="toggle-field"><span><b>Company logo shown</b><small>Posting includes a company logo</small></span><input type="checkbox" name="has_company_logo" value="1"><i></i></label><label class="toggle-field"><span><b>Screening questions</b><small>Posting includes application questions</small></span><input type="checkbox" name="has_questions" value="1"><i></i></label></div>
+          </details>
+          <div class="form-footer"><p><span class="lock-icon">▣</span> {% if current_user.is_authenticated %}Your screening result will be saved to your private account history.{% else %}Sign in to save your screening history. Anonymous screening is not saved.{% endif %}</p><button class="button button-primary submit-button" id="submit-button" type="submit"><span class="button-label">Analyze job posting</span><span class="button-arrow">→</span><span class="spinner" aria-hidden="true"></span></button></div>
+          <div class="form-error" id="form-error" role="alert" hidden></div>
+        </form>
+
+        <aside class="result-card" id="result-panel" aria-live="polite">
+          <div class="result-top"><span class="result-kicker">YOUR SCREENING RESULT</span><span class="result-state" id="result-state"><i></i> AWAITING INPUT</span></div>
+          <div class="empty-result" id="empty-result"><div class="empty-graphic"><div class="empty-orbit"></div><div class="empty-shield"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 53 13v16c0 14-8.5 23-21 30C19.5 52 11 43 11 29V13L32 5Z"/><path d="m23 31 6 6 13-14"/></svg></div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div><h3>Your result will appear here.</h3><p>Complete the required fields and submit the job posting to receive an initial screening estimate.</p><div class="empty-checks"><span>✓ Job details</span><span>✓ Model screening</span><span>✓ Risk summary</span></div></div>
+          <div class="prediction-result" id="prediction-result" hidden>
+            <div class="risk-label" id="risk-label">MODERATE RISK</div>
+            <div class="probability-row"><strong id="probability-value">—</strong><span>estimated<br>fraud probability</span></div>
+            <div class="probability-track"><span id="probability-fill"></span></div>
+            <div class="result-classification"><span class="classification-dot"></span><div><small>MODEL CLASSIFICATION</small><strong id="classification-value">—</strong></div></div>
+            <div class="result-meta"><div><small>Decision threshold</small><b id="threshold-value">—</b></div><div><small>Model version</small><b id="model-version">—</b></div></div>
+            <div class="result-disclaimer" id="result-disclaimer"></div>
+            <button class="button button-outline" id="analyze-another" type="button">Analyze another posting <span>↻</span></button>
+          </div>
+          <div class="result-foot"><span class="tiny-shield">✓</span> FraudGuard is a decision-support experiment. Always verify the employer independently.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works"><div class="section-heading centered"><div class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE BY DESIGN</div><h2>Three steps. A clearer first check.</h2><p>FraudGuard screens the information you provide. It does not investigate or certify employers.</p></div><div class="steps-grid"><article class="step-card"><span class="step-index">01</span><div class="step-symbol">▤</div><h3>Share the posting</h3><p>Enter the job title and description, plus any other details available in the advertisement.</p></article><article class="step-card"><span class="step-index">02</span><div class="step-symbol">⌕</div><h3>Screen the details</h3><p>The experimental machine-learning model analyzes the posting using patterns learned from its training data.</p></article><article class="step-card"><span class="step-index">03</span><div class="step-symbol">◉</div><h3>Review the estimate</h3><p>Consider the result as one signal, then verify the employer and opportunity through independent sources.</p></article></div></section>
+
+    <section class="safety-note"><div class="safety-symbol">!</div><div><span class="eyebrow">IMPORTANT TO KNOW</span><h2>A score is not a verdict.</h2><p>FraudGuard currently uses an experimental model that has not completed final evaluation on its untouched test dataset. Its probability estimates are not independently calibrated, and it may make mistakes. Never pay to secure a job or rely on this tool alone when deciding whether an opportunity is legitimate.</p></div></section>
+  </main>
+  <footer class="footer"><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.8 27 7v8.2c0 7.1-4.5 11.6-11 14-6.5-2.4-11-6.9-11-14V7l11-4.2Z"/><path d="m10.5 16 3.6 3.5 7.5-8"/></svg></span><span>Fraud<span class="brand-light">Guard</span></span></a><p>Built to help job seekers pause, check, and make informed decisions.</p><span class="footer-copy">© 2026 FraudGuard · Experimental project</span></footer>
+</body>
+</html>
