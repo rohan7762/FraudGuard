@@ -57,7 +57,7 @@ class OCRService:
 
         image = ImageOps.autocontrast(image)
         # Enlarge small posters for better character recognition, without creating huge images.
-        if image.width < 1400:
+        if image.width < 1000:
             scale = min(2.0, 1400 / image.width)
             new_size = (int(image.width * scale), int(image.height * scale))
             if new_size[0] * new_size[1] <= MAX_IMAGE_PIXELS:
@@ -65,7 +65,7 @@ class OCRService:
 
         try:
             text = pytesseract.image_to_string(
-                image, lang=language, config="--oem 3 --psm 6", timeout=25
+                image, lang=language, config="--oem 3 --psm 6", timeout=60
             )
         except TesseractNotFoundError:
             raise OCRServiceError(
