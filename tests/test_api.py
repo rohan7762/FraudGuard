@@ -198,7 +198,7 @@ def test_real_model_prediction_through_api():
     assert 0.0 <= prediction["fraud_probability"] <= 1.0
     assert prediction["classification"] in {"Potentially Fraudulent", "No Fraud Detected"}
     assert prediction["risk_level"] in {"Lower", "Moderate", "High"}
-    assert body["model"]["version"] == "initial_validation_candidate"
+    assert body["model"]["version"] == "2.0.0"
 
 
 def test_frontend_static_assets_are_served(client):

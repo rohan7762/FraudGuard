@@ -1,32 +1,57 @@
 {
-    "project": "FraudGuard",
-    "model": "RandomForestClassifier",
-    "model_version": "initial_validation_candidate",
-    "created_at_utc": "2026-12-03T04:16:56.756615+00:00",
-    "scikit_learn_version": "1.6.1",
-    "model_parameters": {
-        "n_estimators": 200,
-        "max_features": "sqrt",
-        "min_samples_leaf": 2,
-        "class_weight": "balanced_subsample",
-        "random_state": 42,
-        "n_jobs": -1
+    "model_name": "FraudGuard Random Forest",
+    "model_version": "2.0.0",
+    "model_type": "RandomForestClassifier",
+    "model_status": "Final evaluated candidate",
+    "selected_validation_threshold": 0.42,
+    "threshold_selection": "Maximum validation F1 among tested thresholds",
+    "training_rows": 12516,
+    "validation_rows": 2682,
+    "test_rows": 2682,
+    "total_dataset_rows": 17880,
+    "feature_count": 25539,
+    "feature_schema_sha256": "d5bfbc192894c1b9ac26797d90caad77b379c7db363e464d5d53a64b6d18766e",
+    "random_state": 42,
+    "cross_validation": {
+        "type": "StratifiedKFold",
+        "folds": 5,
+        "baseline_mean_pr_auc": 0.8835,
+        "baseline_std_pr_auc": 0.0211
     },
-    "selected_validation_threshold": 0.4,
-    "validation_metrics_at_threshold_0_40": {
-        "precision": 0.874016,
-        "recall": 0.798561,
-        "f1_score": 0.834586,
-        "true_positives": 111,
-        "false_positives": 16,
-        "false_negatives": 28,
-        "true_negatives": 2706
+    "validation_metrics": {
+        "pr_auc": 0.9292,
+        "roc_auc": 0.9935,
+        "precision": 0.8966,
+        "recall": 0.8,
+        "f1_score": 0.8455
     },
-    "validation_roc_auc": 0.9932,
-    "validation_pr_auc": 0.9166,
-    "training_time_seconds": 20.65,
-    "dataset_split": "Stratified training/validation split",
-    "random_forest_training_rows": 11443,
-    "validation_rows": 2861,
-    "status": "Experimental candidate - not final test evaluated"
+    "test_metrics": {
+        "accuracy": 0.9821029082774049,
+        "precision": 0.8727272727272727,
+        "recall": 0.7384615384615385,
+        "f1_score": 0.8,
+        "roc_auc": 0.9928653243308416,
+        "pr_auc": 0.914642473252606,
+        "true_negatives": 2538,
+        "false_positives": 14,
+        "false_negatives": 34,
+        "true_positives": 96
+    },
+    "software": {
+        "scikit_learn": "1.6.1",
+        "numpy": "2.4.6",
+        "joblib": "1.6.0"
+    },
+    "dataset": {
+        "name": "fake_job_postings.csv",
+        "rows": 17880,
+        "fraudulent_rows": 866,
+        "genuine_rows": 17014,
+        "nepal_specific_validation": false
+    },
+    "limitations": [
+        "Not validated on Nepal-specific job postings.",
+        "Not validated on Nepali-language job descriptions.",
+        "Predictions are estimates, not proof of fraud."
+    ]
 }
